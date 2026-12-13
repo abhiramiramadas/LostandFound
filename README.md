@@ -141,3 +141,8 @@ But not bugs. We have enough.Just don’t break anything.Or do.Who am I to stop 
 
 But at least now there's a website for it.You're welcome. 😌💛
 
+
+
+## Security
+
+The Firebase config in the page is public by design; what protects the data is [`firestore.rules`](firestore.rules): anyone can read items and post new ones in the expected shape, and nobody can edit or delete posts from the browser. Publish it in the Firebase console (Firestore Database → Rules → paste → Publish) or with `firebase deploy --only firestore:rules`.
