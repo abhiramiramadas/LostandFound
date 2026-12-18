@@ -4,6 +4,11 @@
 
 **Live: [lostandfound-five-beta.vercel.app](https://lostandfound-five-beta.vercel.app)**
 
+<p align="center">
+  <img src="docs/screenshots/home-desktop.png" alt="Lost & Found board on desktop" width="72%">
+  <img src="docs/screenshots/home-mobile.png" alt="Lost & Found on a phone" width="24%">
+</p>
+
 Snap a photo, add a few details, and someone who found something similar can help you get it back. No accounts, no app to install: open the link, post, done.
 
 ## What it does
@@ -18,6 +23,8 @@ Snap a photo, add a few details, and someone who found something similar can hel
 - **Admin view** lists every post, read-only.
 
 ## Using it
+
+<p align="center"><img src="docs/screenshots/post-desktop.png" alt="Posting an item" width="80%"></p>
 
 1. **Lost something?** Tap **+** (or **Report an item**), choose **Lost**, add a photo and details, post it. Keep the private link it gives you.
 2. **Found something?** Post it as **Found**. The person who lost it may be looking for exactly that.
