@@ -1,27 +1,49 @@
 # Lost & Found
 
-**A friendly community board for reconnecting with lost and found items.** *(Because pockets are optional.)*
+**A friendly community board for getting lost things back to their people.** *(Because pockets are optional.)*
 
-Lost & Found is a small civic board for lost and found items. Snap a photo, add a few details, and someone who found something similar can help you get it back.
+**Live: [lostandfound-five-beta.vercel.app](https://lostandfound-five-beta.vercel.app)**
+
+Snap a photo, add a few details, and someone who found something similar can help you get it back. No accounts, no app to install: open the link, post, done.
 
 ## What it does
 
-- Post a lost or found item with a photo, category, location, description, and optional contact.
-- Browse the board with search, category pills, Lost/Found action cards, and a "Show the latest" feed.
-- Open an item to see its full details, copy a contact, and view similar items.
-- **Mark as returned**: whoever posted an item gets a private link (also saved on their phone) to mark it returned. Returned items leave the board and count towards "reunited so far".
-- **Share** an item (WhatsApp / the phone's share sheet).
-- Photos are shrunk on the phone before upload, so posting is quick on mobile data.
-- Posts older than 90 days drop off the board but their links keep working.
-- Admin view lists every post read-only.
+- **Post** a lost or found item with a photo, category, location, description and (optional) contact.
+- **Browse** the board with search, category pills, Lost / Found cards and a "latest" feed.
+- **Open an item** to see the details, copy the contact, share it, and see likely matches (a lost wallet shows found wallets nearby, and the other way round).
+- **Mark as returned**: whoever posted an item gets a private link (also remembered on their phone) to mark it returned. Returned items leave the board and count towards "reunited so far". Nobody else can close your post.
+- **Share** any item to WhatsApp or your phone's share sheet.
+- **Quick on mobile data**: photos are shrunk on the phone before upload.
+- **Stays tidy**: posts older than 90 days drop off the board, but their links keep working.
+- **Admin view** lists every post, read-only.
 
-## Tech stack
+## Using it
 
-- **HTML / CSS / JavaScript** — no frontend framework
-- **Firebase Firestore** — items database (Firebase v8 compat SDK)
-- **Cloudinary** — photo uploads (unsigned upload preset)
-- **Space Grotesk + Manrope** — custom fonts from Google Fonts
-- **ES modules** — focused modules for data, UI, shell, and each page
+1. **Lost something?** Tap **+** (or **Report an item**), choose **Lost**, add a photo and details, post it. Keep the private link it gives you.
+2. **Found something?** Post it as **Found**. The person who lost it may be looking for exactly that.
+3. **Got it back?** Open your item and tap **I got it back** / **It's back with its owner**.
+
+## How it's built
+
+- **HTML, CSS and JavaScript** with ES modules, no framework.
+- **Firebase Firestore** for items (Firebase v8 compat SDK).
+- **Cloudinary** for photos (unsigned upload preset).
+- **Space Grotesk + Manrope** from Google Fonts.
+- Hosted on **Vercel**.
+
+### Security
+
+The Firebase config in the code is public by design; [`firestore.rules`](firestore.rules) is what protects the data:
+
+- Anyone can read items and post new ones, but only in the expected shape (sizes checked, photos must be Cloudinary URLs).
+- The only edit allowed is marking an item returned, and only with the secret stored under `items/{id}/private/owner` when it was posted. That secret can never be read back.
+- Nobody can delete from the browser; that's done in the Firebase console.
+
+Publish the rules in the Firebase console (Firestore Database → Rules → paste → Publish) or with `firebase deploy --only firestore:rules`.
+
+### Matching
+
+Similar items are the opposite type (lost ↔ found), scored by same category, same location and shared description words, best six first. Returned items are left out.
 
 ## Folder structure
 
@@ -57,9 +79,10 @@ Lost & Found is a small civic board for lost and found items. Snap a photo, add 
         ├── core/
         │   ├── firebase.js  # Firebase init + db export
         │   ├── items.js     # Firestore queries and matching
-        │   ├── storage.js   # Cloudinary upload
+        │   ├── storage.js   # photo shrinking + Cloudinary upload
+        │   ├── owner.js     # the poster's private "mark returned" key
         │   ├── ui.js        # escaping, dates, categories, icons
-        │   ├── shell.js     # bottom nav, notification/profile/report dialogs
+        │   ├── shell.js     # bottom nav + report dialog
         │   └── templates.js # card/spotlight/empty/loading markup
         └── pages/
             ├── main.js      # index board logic
@@ -79,27 +102,14 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-Firebase and Cloudinary are loaded from their CDNs, so you need an internet connection. The Firebase config is public by design; [`firestore.rules`](firestore.rules) is what protects the data. Publish it in the Firebase console (Firestore Database → Rules → paste → Publish) or with `firebase deploy --only firestore:rules`.
+Firebase and Cloudinary are loaded from their CDNs, so you need an internet connection.
 
-Current rules allow anyone to read items and create new ones in the expected shape. The only edit allowed is marking an item returned, and only with the secret saved (unreadable) under `items/{id}/private/owner` when it was posted. Nobody can delete from the browser.
 
-## Using it
+## Credits
 
-1. Lost something? Go to **Report an item** (or the mobile **+** button), choose **Lost**, add a photo and details, and post it.
-2. Found something? Post it as **Found** — the person who lost it may be looking for exactly that.
-3. Browse the board, search, and filter by category. Open a match to see details, copy the contact, and see similar items.
-
-## Project notes
-
-- Images are uploaded directly to Cloudinary, then the returned URL is stored in Firestore.
-- The form accepts PNG, JPG, or WEBP up to 8 MB.
-- Similar items are matched by opposite type, category, location, and shared description words, scored and limited to the best six.
-- Admin is read-only from the browser; edits and deletions happen in the Firebase console.
-
-## Author
-
-**Abhirami Ramadas**
+- **[Abhirami Ramadas](https://github.com/abhiramiramadas)**: idea, original build, data and security rules, returned / share / photo features.
+- **[Prakhar Doneria](https://github.com/PrakharDoneria)**: the new responsive UI and design system ([#1](https://github.com/abhiramiramadas/LostandFound/pull/1)). Thank you!
 
 ## Contributing
 
-CSS fixes, UI ideas, and snacks are welcome. Just don't break the board. Or do. Who am I to stop you.
+CSS fixes, UI ideas, and snacks are welcome. Open an issue or a pull request. Just don't break the board. Or do. Who am I to stop you.
