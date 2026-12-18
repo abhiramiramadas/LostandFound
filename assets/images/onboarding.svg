@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Hands passing a gift</title>
+  <desc id="desc">A flat illustration of two hands passing a light blue gift box between them.</desc>
+  <defs>
+    <linearGradient id="gift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f1f8"/>
+      <stop offset="1" stop-color="#cfe0ec"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="452" cy="372" rx="342" ry="258" fill="#e8f0f7"/>
+  <circle cx="760" cy="152" r="92" fill="#f4845f" opacity=".16"/>
+  <circle cx="132" cy="548" r="112" fill="#6b9ac4" opacity=".14"/>
+  <g fill="#f4845f" opacity=".9">
+    <circle cx="154" cy="250" r="9"/>
+    <circle cx="196" cy="206" r="6"/>
+    <circle cx="744" cy="238" r="8"/>
+    <circle cx="704" cy="194" r="5"/>
+    <circle cx="626" cy="548" r="7"/>
+    <circle cx="268" cy="552" r="5"/>
+  </g>
+  <g stroke="#6b9ac4" stroke-width="7" stroke-linecap="round" opacity=".55">
+    <path d="M142 330h54"/>
+    <path d="M704 330h54"/>
+    <path d="M180 410h34"/>
+    <path d="M686 410h34"/>
+  </g>
+  <g>
+    <path d="M126 420c-26-74 18-132 82-154 40-14 74 8 86 44 18 54-6 108-54 132l-114 22Z" fill="#f4a07c"/>
+    <path d="M180 330c-18-46 10-90 52-112 28-16 60-10 78 14 24 32 14 76-22 104l-108 38Z" fill="#f4845f"/>
+    <path d="M214 286c-24-18-54-16-74 6-18 20-16 48 6 66 22 18 54 12 74-10l-6-62Z" fill="#f7c6ad"/>
+    <path d="M190 330c-18-22-16-52 8-72 24-20 58-14 76 10l-22 62Z" fill="#e98b68"/>
+  </g>
+  <g>
+    <path d="M774 420c26-74-18-132-82-154-40-14-74 8-86 44-18 54 6 108 54 132l114 22Z" fill="#f4a07c"/>
+    <path d="M720 330c18-46-10-90-52-112-28-16-60-10-78 14-24 32-14 76 22 104l108 38Z" fill="#f4845f"/>
+    <path d="M686 286c24-18 54-16 74 6 18 20 16 48-6 66-22 18-54 12-74-10l6-62Z" fill="#f7c6ad"/>
+    <path d="M710 330c18-22 16-52-8-72-24-20-58-14-76 10l22 62Z" fill="#e98b68"/>
+  </g>
+  <g transform="translate(398 348)">
+    <rect x="0" y="42" width="204" height="172" rx="28" fill="url(#gift)"/>
+    <rect x="-18" y="104" width="240" height="38" rx="19" fill="#f4845f"/>
+    <rect x="82" y="0" width="40" height="214" rx="20" fill="#f4845f"/>
+    <path d="M-28 42c-18-30 4-58 32-66 24-10 44 12 40 42" fill="none" stroke="#f4845f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M232 42c18-30-4-58-32-66-24-10-44 12-40 42" fill="none" stroke="#f4845f" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="102" cy="130" r="10" fill="#ffffff" opacity=".8"/>
+    <circle cx="146" cy="158" r="7" fill="#ffffff" opacity=".7"/>
+  </g>
+  <path d="M452 286c-16-24-54-24-70 0" fill="none" stroke="#5e8ec2" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+</svg>

@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+
+  --bg: #e9f1f7;
+  --bg-deep: #dce8f0;
+  --surface: #ffffff;
+  --surface-soft: #f7fafc;
+  --surface-blue: #e8f0f7;
+  --surface-coral: #fbeae3;
+
+  --text: #2d3748;
+  --muted: #65717f;
+  --faint: #8a949e;
+  --line: #dce6ed;
+  --line-strong: #c7d3dc;
+
+  --blue: #6b9ac4;
+  --blue-strong: #5e8ec2;
+  --blue-deep: #43719f;
+  --blue-soft: #e7eff6;
+  --coral: #f4845f;
+  --coral-strong: #f27d57;
+  --coral-soft: #fbeae3;
+  --success: #4e9b7d;
+  --danger: #d96a55;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-xxl: 42px;
+
+  --shadow-sm: 0 8px 24px rgba(45, 55, 72, 0.07);
+  --shadow-md: 0 18px 44px rgba(45, 55, 72, 0.1);
+  --shadow-lg: 0 28px 70px rgba(45, 55, 72, 0.14);
+
+  --container: 1180px;
+  --header-height: 78px;
+  --bottom-nav-height: 72px;
+
+  --font-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

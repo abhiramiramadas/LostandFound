@@ -1,148 +1,110 @@
-**Lost & Found – The App for People Who Keep Losing Things**(not completed.. working on the ui n stuff)
-===============================================================
+# Lost & Found
 
-_(because apparently pockets are optional)_
+**A friendly community board for reconnecting with lost and found items.** *(Because pockets are optional.)*
 
-Welcome to **Lost & Found**, a website built for one specific purpose:
+Lost & Found is a small civic board for lost and found items. Snap a photo, add a few details, and someone who found something similar can help you get it back.
 
-👉 To help students find the items they lost👉 Which they definitely _didn’t lose_, because _“I kept it in my bag I swear.”_
+## What it does
 
-This project is basically Google Photos, but instead of your memories, it stores your poor life decisions.
+- Post a lost or found item with a photo, category, location, description, and optional contact.
+- Browse the board with search, category pills, Lost/Found action cards, and a "Show the latest" feed.
+- Open an item to see its full details, copy a contact, and view similar items.
+- Admin view lists every post read-only.
 
-🎒 **What This App Does**
-=========================
+## Tech stack
 
-*   Lets you **post lost or found items**
-    
-    *   Phone? ✔
-        
-    *   Wallet? ✔
-        
-    *   Dignity? ❌ _(coming soon)_
-        
-*   Automatically uploads photos to **Cloudinary**
-    
-    *   Your blurry 0.5x canteen picture will be safe
-        
-*   Saves everything to **Firestore**
-    
-    *   Also known as “Google’s diary of your chaos”
-        
-*   Has **search**, because scrolling is too much effort
-    
-*   Has **categories**, because humans like boxes
-    
-*   Has **item details + similar items**, in case someone else lost the same thing (statistically likely)
-    
+- **HTML / CSS / JavaScript** — no frontend framework
+- **Firebase Firestore** — items database (Firebase v8 compat SDK)
+- **Cloudinary** — photo uploads (unsigned upload preset)
+- **Space Grotesk + Manrope** — custom fonts from Google Fonts
+- **ES modules** — focused modules for data, UI, shell, demo data, and each page
 
-🧠 **Tech Stack (a.k.a Why This Project Looks Smart)**
-======================================================
+## Folder structure
 
-*   **HTML** – ancient but reliable
-    
-*   **CSS** – modern but annoying
-    
-*   **JavaScript** – because you hate yourself
-    
-*   **Firebase Firestore** – database that cries when you forget security rules
-    
-*   **Cloudinary** – image storage for your 4000px selfies of… an ID card
-    
-*   **Neobrutalism + Minimalism** – because vibes matter
-    
+```text
+/
+├── index.html              # board: header/search/categories/action cards/latest feed/onboarding
+├── post.html               # upload form
+├── item.html               # item details + similar items
+├── admin.html              # read-only admin list
+├── firestore.rules
+├── firebase.json
+└── assets/
+    ├── css/
+    │   ├── tokens.css       # light palette, radii, fonts, spacing tokens
+    │   ├── base.css         # reset, typography, buttons, utilities
+    │   ├── layout.css       # header, search, categories, cards, feed, onboarding, footer, mobile nav
+    │   ├── components.css   # cards, badges, forms, dropzone, detail, admin, dialogs
+    │   └── pages.css        # page-specific layouts + responsive rules
+    ├── images/
+    │   ├── handshake-logo.png   # brand mark
+    │   ├── favicon.svg          # brand favicon
+    │   ├── onboarding.svg       # hands passing a gift box illustration
+    │   ├── keys.svg             # placeholder illustrations
+    │   ├── wallet.svg
+    │   ├── earbuds.svg
+    │   ├── earbuds-case.svg
+    │   ├── phone.svg
+    │   ├── id-card.svg
+    │   ├── bag.svg
+    │   ├── book.svg
+    │   └── animal.svg
+    └── js/
+        ├── core/
+        │   ├── firebase.js  # Firebase init + db export
+        │   ├── items.js     # Firestore queries and matching
+        │   ├── storage.js   # Cloudinary upload
+        │   ├── ui.js        # escaping, dates, categories, icons
+        │   ├── demo.js      # demo data, demo mode detection, demo submissions
+        │   ├── shell.js     # bottom nav, notification/profile/report dialogs
+        │   └── templates.js # card/spotlight/empty/loading markup
+        └── pages/
+            ├── main.js      # index board logic
+            ├── post.js      # upload form logic
+            ├── item.js      # details + similar items
+            └── admin.js     # admin list
+```
 
-🗂️ **Folder Structure (Totally Organized, I Promise)**
-=======================================================
+## Run it locally
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   project/  │── index.html        # homepage where chaos begins  │── post.html         # upload lost/found item  │── item.html         # item details page  │── assets/  │    ├── css/  │    │    └── style.css  │    └── js/  │         ├── main.js  │         ├── post.js  │         └── item.js  └── firebase.js       # the chosen one   `
+ES modules need an HTTP server, so don't open the HTML files with `file://`.
 
-🚀 **How to Use It**
-====================
+```bash
+cd LostandFound
+python -m http.server 8000
+```
 
-### 1\. Lose something
+Then open <http://localhost:8000>.
 
-Preferably something important.Bonus points if your friends laugh at you.
+Firebase and Cloudinary are loaded from their CDNs, so you need an internet connection. The Firebase config is public by design; [`firestore.rules`](firestore.rules) is what protects the data. Publish it in the Firebase console (Firestore Database → Rules → paste → Publish) or with `firebase deploy --only firestore:rules`.
 
-### 2\. Open “Lost & Found”
+Current rules allow anyone to read items and create new ones in the expected shape, but not edit or delete posts from the browser.
 
-Pretend you’re competent.
+## Demo mode
 
-### 3\. Post the item
+The app runs in demo preview mode on localhost, so it works immediately without Firestore data. It uses local sample illustrations and stores demo submissions in `localStorage`.
 
-Write a description like:
+- Use `?demo=1` to force demo mode.
+- Use `?live=1` to force the live Firestore board locally.
+- Add `?live=1` when you want to test real posts; demo posts never touch Firestore.
 
-> “Black phone, looks like every other black phone.”
+## Using it
 
-### 4\. Wait
+1. Lost something? Go to **Report an item** (or the mobile **+** button), choose **Lost**, add a photo and details, and post it.
+2. Found something? Post it as **Found** — the person who lost it may be looking for exactly that.
+3. Browse the board, search, and filter by category. Open a match to see details, copy the contact, and see similar items.
 
-Miracles happen.Not often, but still.
+## Project notes
 
-🔥 **Features That Make This Project Look Expensive™**
-======================================================
+- Images are uploaded directly to Cloudinary, then the returned URL is stored in Firestore.
+- The form accepts PNG, JPG, or WEBP up to 8 MB.
+- Similar items are matched by opposite type, category, location, and shared description words, scored and limited to the best six.
+- Admin is read-only from the browser; edits and deletions happen in the Firebase console.
 
-✔ Bento-grid vibe✔ Glassmorphism✔ Neobrutal buttons✔ Rounded everything✔ Looks like a startup✔ Costs ₹0 because Firebase free tier
+## Author
 
-🛡️ **Security (lol)**
-======================
+**Abhirami Ramadas** — B.Tech Information Technology, LBS Institute of Technology for Women.
 
-The current Firestore rule is:
+## Contributing
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   allow read, write: if request.time < timestamp.date(2025, 12, 30);   `
-
-Which basically means:
-
-> “Let everyone do anything, but only until December 2025.”
-
-Future you:Please fix this before someone uploads their math notes to your database.
-
-🤡 **Why This Project Exists**
-==============================
-
-Because every college has:
-
-*   That one kid who loses their ID weekly
-    
-*   That one senior who finds everyone’s ID
-    
-*   That one admin who gives up and prints duplicates
-    
-
-Now they can meet… digitally.
-
-📸 **Screenshots**
-==================
-
-_(not done)_
----
-## 👩‍💻 Author
-
-**Abhirami Ramadas**
-
-B.Tech Information Technology
-
-LBS Institute of Technology for Women
----
-
-
-🙃 **Contributing**
-===================
-
-If you want to help, send:
-
-*   CSS fixes
-    
-*   UI ideas
-    
-*   Snacks
-    
-
-But not bugs. We have enough.Just don’t break anything.Or do.Who am I to stop you
-
-
-But at least now there's a website for it.You're welcome. 😌💛
-
-
-
-## Security
-
-The Firebase config in the page is public by design; what protects the data is [`firestore.rules`](firestore.rules): anyone can read items and post new ones in the expected shape, and nobody can edit or delete posts from the browser. Publish it in the Firebase console (Firestore Database → Rules → paste → Publish) or with `firebase deploy --only firestore:rules`.
+CSS fixes, UI ideas, and snacks are welcome. Just don't break the board. Or do. Who am I to stop you.
