@@ -1,5 +1,6 @@
 import { db } from "../core/firebase.js";
 import { MAX_FILE_SIZE, uploadImageToCloudinary } from "../core/storage.js";
+import { newToken, rememberPost } from "../core/owner.js";
 
 const form = document.getElementById("postForm");
 const fileInput = document.getElementById("imageFile");
@@ -81,7 +82,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   submitButton.disabled = true;
-  submitButton.textContent = "Uploading…";
+  submitButton.textContent = "Uploading photo…";
 
   try {
     const type = form.querySelector('input[name="type"]:checked').value;
@@ -92,21 +93,21 @@ form.addEventListener("submit", async (event) => {
 
     const imageURL = await uploadImageToCloudinary(selectedFile);
 
-    await db.collection("items").add({
-      type,
-      location,
-      description,
-      contact,
-      category,
-      imageURL,
-      timestamp: Date.now()
-    });
+    // The item and the poster's private key go in together, so only this
+    // device (or whoever has the manage link) can later mark it returned.
+    const ref = db.collection("items").doc();
+    const token = newToken();
+    const batch = db.batch();
+    batch.set(ref, { type, location, description, contact, category, imageURL, timestamp: Date.now() });
+    batch.set(ref.collection("private").doc("owner"), { token });
+    await batch.commit();
+    rememberPost(ref.id, token);
 
     submitButton.textContent = "Posted!";
-    showStatus("Posted! Taking you to the board…", "success");
+    showStatus("Posted! Opening your item…", "success");
     window.setTimeout(() => {
-      window.location.href = "index.html";
-    }, 800);
+      window.location.href = `item.html?id=${encodeURIComponent(ref.id)}&new=1#key=${token}`;
+    }, 600);
   } catch (error) {
     console.error("Unable to post item:", error);
     submitButton.disabled = false;

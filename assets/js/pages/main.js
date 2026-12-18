@@ -91,7 +91,10 @@ function updateCategoryActive() {
 function getFilteredItems() {
   const query = state.query.trim().toLowerCase();
 
+  const cutoff = Date.now() - 90 * 24 * 3600e3;
   return state.items.filter((item) => {
+    if (item.status === "resolved") return false;
+    if ((item.timestamp || 0) < cutoff) return false;
     if (state.category !== "all" && normalizeCategory(item.category) !== state.category) {
       return false;
     }
@@ -132,9 +135,11 @@ function render() {
   const filtered = getFilteredItems();
   const hasFilters = state.query.trim() !== "" || state.category !== "all";
 
+  const reunited = state.items.filter((item) => item.status === "resolved").length;
+  const reunitedNote = reunited ? ` · ${reunited} reunited so far` : "";
   if (feedSummary) {
     feedSummary.textContent = filtered.length
-      ? `${filtered.length} item${filtered.length === 1 ? "" : "s"} on the board`
+      ? `${filtered.length} item${filtered.length === 1 ? "" : "s"} on the board${reunitedNote}`
       : hasFilters
         ? "No items match those filters yet"
         : "The board is empty when you are";

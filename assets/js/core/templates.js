@@ -11,6 +11,7 @@ export function itemCard(item, index = 0) {
       <div class="card__media">
         <img src="${escapeHtml(item.imageURL)}" alt="${escapeHtml(alt)}" loading="lazy">
         <span class="badge badge--${type}">${typeLabel}</span>
+        ${item.status === "resolved" ? '<span class="badge badge--resolved">Reunited</span>' : ""}
       </div>
       <div class="card__body">
         <div class="card__top">

@@ -131,5 +131,6 @@ export const icons = {
   clock: svg('<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>'),
   shield: svg('<path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6Z"></path><path d="m9 12 2 2 4-4"></path>'),
   home: svg('<path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path>', { stroke: 2 }),
+  share: svg('<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4"></path><path d="m15.4 6.5-6.8 4"></path>', { width: 15 }),
   menu: svg('<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>', { stroke: 2.2 })
 };

@@ -42,7 +42,7 @@ export async function getSimilarItems(item, limit = 6) {
   const currentLocation = normalize(item.location);
 
   return snapshot.docs
-    .filter((doc) => doc.id !== item.id)
+    .filter((doc) => doc.id !== item.id && doc.data().status !== "resolved")
     .map((doc) => {
       const candidate = { id: doc.id, ...doc.data() };
       let score = 0;
@@ -64,4 +64,11 @@ export async function getSimilarItems(item, limit = 6) {
     ))
     .slice(0, limit)
     .map((entry) => entry.item);
+}
+export async function markReturned(id, token) {
+  await db.collection(ITEMS_COLLECTION).doc(id).update({
+    status: "resolved",
+    resolvedAt: Date.now(),
+    closeToken: token
+  });
 }

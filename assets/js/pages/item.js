@@ -1,4 +1,5 @@
-import { getItem, getSimilarItems } from "../core/items.js";
+import { getItem, getSimilarItems, markReturned } from "../core/items.js";
+import { manageLink, tokenFor } from "../core/owner.js";
 import { emptyState, itemCard, loadingState } from "../core/templates.js";
 import { categoryLabel, escapeHtml, formatFullDate, formatRelative, icons } from "../core/ui.js";
 
@@ -49,8 +50,25 @@ async function copyToClipboard(text) {
   if (!copied) throw new Error("Copy failed");
 }
 
-function detailTemplate(item) {
+function ownerPanel(item, token) {
+  if (!token || item.status === "resolved") return "";
+  const fresh = params.get("new") === "1";
+  const done = item.type === "found" ? "It's back with its owner" : "I got it back";
+  return `
+    <div class="owner-panel">
+      <strong>${fresh ? "Posted! This is your item." : "You posted this."}</strong>
+      <p>When it's sorted, mark it returned so it comes off the board. Only you can — keep this private link if you might switch phones.</p>
+      <div class="owner-panel__actions">
+        <button class="btn btn--primary btn--sm" type="button" id="markReturned">${icons.check} ${done}</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="copyManage">${icons.copy} Copy private link</button>
+      </div>
+    </div>
+  `;
+}
+
+function detailTemplate(item, token) {
   const type = item.type === "found" ? "found" : "lost";
+  const resolved = item.status === "resolved";
   const typeLabel = type === "found" ? "Found" : "Lost";
   const hasContact = Boolean(item.contact?.trim());
   const category = categoryLabel(item.category);
@@ -63,6 +81,8 @@ function detailTemplate(item) {
       </div>
 
       <div class="detail__info">
+        ${resolved ? `<div class="resolved-banner">${icons.check} Reunited ${escapeHtml(formatRelative(item.resolvedAt))} — this item is back with its owner.</div>` : ""}
+        ${ownerPanel(item, token)}
         <div class="detail__tags">
           <span class="tag tag--blue">${escapeHtml(category)}</span>
           <span class="tag">${typeLabel}</span>
@@ -101,12 +121,53 @@ function detailTemplate(item) {
         </div>
 
         <div class="detail-actions">
+          <button class="btn btn--ghost" type="button" id="shareItem">${icons.share} Share</button>
           <a class="btn btn--primary" href="post.html">Report something similar</a>
           <a class="btn btn--ghost" href="index.html">Back to board</a>
         </div>
       </div>
     </article>
   `;
+}
+
+function bindShare(item) {
+  document.getElementById("shareItem")?.addEventListener("click", async () => {
+    const url = `${location.origin}${location.pathname}?id=${encodeURIComponent(item.id)}`;
+    const text = `${item.type === "found" ? "Found" : "Lost"}: ${item.description || ""} — ${item.location || ""}`.slice(0, 180);
+    if (navigator.share) {
+      try { await navigator.share({ title: "Lost & Found", text, url }); } catch { /* cancelled */ }
+      return;
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener");
+  });
+}
+
+function bindOwnerActions(item, token) {
+  if (!token) return;
+  document.getElementById("copyManage")?.addEventListener("click", async (event) => {
+    try {
+      await copyToClipboard(manageLink(item.id, token));
+      event.currentTarget.innerHTML = `${icons.check} Copied — keep it private`;
+    } catch { /* ignore */ }
+  });
+  document.getElementById("markReturned")?.addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    if (!confirm("Mark this item as returned? It will come off the board.")) return;
+    button.disabled = true;
+    button.textContent = "Saving…";
+    try {
+      await markReturned(item.id, token);
+      const updated = { ...item, status: "resolved", resolvedAt: Date.now() };
+      itemContainer.innerHTML = detailTemplate(updated, token);
+      bindShare(updated);
+      bindCopyButton(updated);
+      history.replaceState(null, "", `?id=${encodeURIComponent(item.id)}`);
+    } catch (error) {
+      console.error("Unable to mark returned:", error);
+      button.disabled = false;
+      button.textContent = "Couldn't save — try again";
+    }
+  });
 }
 
 function bindCopyButton(item) {
@@ -188,7 +249,10 @@ async function loadItem() {
       return;
     }
 
-    itemContainer.innerHTML = detailTemplate(item);
+    const token = tokenFor(item.id);
+    itemContainer.innerHTML = detailTemplate(item, token);
+    bindOwnerActions(item, token);
+    bindShare(item);
     attachImageFallbacks(itemContainer);
     bindCopyButton(item);
     await loadMatches(item);

@@ -9,6 +9,10 @@ Lost & Found is a small civic board for lost and found items. Snap a photo, add 
 - Post a lost or found item with a photo, category, location, description, and optional contact.
 - Browse the board with search, category pills, Lost/Found action cards, and a "Show the latest" feed.
 - Open an item to see its full details, copy a contact, and view similar items.
+- **Mark as returned**: whoever posted an item gets a private link (also saved on their phone) to mark it returned. Returned items leave the board and count towards "reunited so far".
+- **Share** an item (WhatsApp / the phone's share sheet).
+- Photos are shrunk on the phone before upload, so posting is quick on mobile data.
+- Posts older than 90 days drop off the board but their links keep working.
 - Admin view lists every post read-only.
 
 ## Tech stack
@@ -77,7 +81,7 @@ Then open <http://localhost:8000>.
 
 Firebase and Cloudinary are loaded from their CDNs, so you need an internet connection. The Firebase config is public by design; [`firestore.rules`](firestore.rules) is what protects the data. Publish it in the Firebase console (Firestore Database → Rules → paste → Publish) or with `firebase deploy --only firestore:rules`.
 
-Current rules allow anyone to read items and create new ones in the expected shape, but not edit or delete posts from the browser.
+Current rules allow anyone to read items and create new ones in the expected shape. The only edit allowed is marking an item returned, and only with the secret saved (unreadable) under `items/{id}/private/owner` when it was posted. Nobody can delete from the browser.
 
 ## Using it
 

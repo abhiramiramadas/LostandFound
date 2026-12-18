@@ -19,8 +19,29 @@ service cloud.firestore {
                     && request.resource.data.imageURL.matches('https://res[.]cloudinary[.]com/.*')
                     && request.resource.data.timestamp is int;
 
-      // Edits and deletions only from the Firebase console (or a future signed-in admin page).
-      allow update, delete: if false;
+      // The only edit allowed: the person who posted it marks it returned, once.
+      // They prove it with the secret from items/{id}/private/owner, which nobody can read.
+      allow update: if resource.data.get('status', 'open') != 'resolved'
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'resolvedAt', 'closeToken'])
+                    && request.resource.data.status == 'resolved'
+                    && request.resource.data.resolvedAt is int
+                    && request.resource.data.closeToken == get(/databases/$(database)/documents/items/$(itemId)/private/owner).data.token;
+
+      // Deletions only from the Firebase console.
+      allow delete: if false;
+
+      // The poster's secret. Written once, in the same batch that creates the item, never readable.
+      match /private/{doc} {
+        allow read: if false;
+        allow create: if doc == 'owner'
+                      && !exists(/databases/$(database)/documents/items/$(itemId))
+                      && existsAfter(/databases/$(database)/documents/items/$(itemId))
+                      && request.resource.data.keys().hasOnly(['token'])
+                      && request.resource.data.token is string
+                      && request.resource.data.token.size() >= 24
+                      && request.resource.data.token.size() <= 64;
+        allow update, delete: if false;
+      }
     }
 
     // Everything else is closed.
