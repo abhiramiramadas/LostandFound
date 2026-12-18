@@ -98,7 +98,7 @@ Current rules allow anyone to read items and create new ones in the expected sha
 
 ## Author
 
-**Abhirami Ramadas** — B.Tech Information Technology, LBS Institute of Technology for Women.
+**Abhirami Ramadas**
 
 ## Contributing
 
