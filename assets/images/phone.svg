@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="title desc">
+  <title id="title">A phone</title>
+  <desc id="desc">A flat illustration of a phone on a soft blue background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f1f7"/>
+      <stop offset="1" stop-color="#d6e5ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="40" fill="url(#bg)"/>
+  <circle cx="494" cy="94" r="132" fill="#f4845f" opacity=".18"/>
+  <circle cx="92" cy="366" r="142" fill="#6b9ac4" opacity=".2"/>
+  <path d="M94 116c54 26 118 22 164-14" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity=".9"/>
+  <g transform="translate(224 116) rotate(5)">
+    <rect x="0" y="0" width="164" height="300" rx="34" fill="#2d3748"/>
+    <rect x="18" y="26" width="128" height="248" rx="24" fill="#f7fafc"/>
+    <rect x="40" y="64" width="84" height="62" rx="18" fill="#6b9ac4"/>
+    <rect x="40" y="142" width="84" height="44" rx="14" fill="#f4845f" opacity=".9"/>
+    <path d="M40 214h84" stroke="#c7d3dc" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="82" cy="278" r="12" fill="#fec133"/>
+  </g>
+  <circle cx="468" cy="342" r="10" fill="#6b9ac4"/>
+  <circle cx="424" cy="378" r="6" fill="#f4845f"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="title desc">
+  <title id="title">A textbook</title>
+  <desc id="desc">A flat illustration of a textbook on a soft blue background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f1f7"/>
+      <stop offset="1" stop-color="#d8e5ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="40" fill="url(#bg)"/>
+  <circle cx="494" cy="94" r="134" fill="#f4845f" opacity=".18"/>
+  <circle cx="90" cy="366" r="144" fill="#6b9ac4" opacity=".2"/>
+  <path d="M94 108c52 26 116 22 162-14" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity=".9"/>
+  <g transform="translate(208 146) rotate(-5)">
+    <rect x="0" y="0" width="196" height="242" rx="24" fill="#2d3748"/>
+    <rect x="28" y="24" width="140" height="194" rx="16" fill="#f7fafc"/>
+    <rect x="54" y="58" width="88" height="18" rx="9" fill="#f4845f"/>
+    <rect x="54" y="94" width="112" height="12" rx="6" fill="#c7d3dc"/>
+    <rect x="54" y="120" width="96" height="12" rx="6" fill="#dce6ed"/>
+    <rect x="54" y="146" width="104" height="12" rx="6" fill="#dce6ed"/>
+    <rect x="54" y="172" width="76" height="12" rx="6" fill="#dce6ed"/>
+    <path d="M54 210h112" stroke="#fec133" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <circle cx="470" cy="342" r="10" fill="#6b9ac4"/>
+  <circle cx="418" cy="380" r="6" fill="#f4845f"/>
+</svg>
