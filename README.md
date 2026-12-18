@@ -17,7 +17,7 @@ Lost & Found is a small civic board for lost and found items. Snap a photo, add 
 - **Firebase Firestore** — items database (Firebase v8 compat SDK)
 - **Cloudinary** — photo uploads (unsigned upload preset)
 - **Space Grotesk + Manrope** — custom fonts from Google Fonts
-- **ES modules** — focused modules for data, UI, shell, demo data, and each page
+- **ES modules** — focused modules for data, UI, shell, and each page
 
 ## Folder structure
 
@@ -55,7 +55,6 @@ Lost & Found is a small civic board for lost and found items. Snap a photo, add 
         │   ├── items.js     # Firestore queries and matching
         │   ├── storage.js   # Cloudinary upload
         │   ├── ui.js        # escaping, dates, categories, icons
-        │   ├── demo.js      # demo data, demo mode detection, demo submissions
         │   ├── shell.js     # bottom nav, notification/profile/report dialogs
         │   └── templates.js # card/spotlight/empty/loading markup
         └── pages/
@@ -79,14 +78,6 @@ Then open <http://localhost:8000>.
 Firebase and Cloudinary are loaded from their CDNs, so you need an internet connection. The Firebase config is public by design; [`firestore.rules`](firestore.rules) is what protects the data. Publish it in the Firebase console (Firestore Database → Rules → paste → Publish) or with `firebase deploy --only firestore:rules`.
 
 Current rules allow anyone to read items and create new ones in the expected shape, but not edit or delete posts from the browser.
-
-## Demo mode
-
-The app runs in demo preview mode on localhost, so it works immediately without Firestore data. It uses local sample illustrations and stores demo submissions in `localStorage`.
-
-- Use `?demo=1` to force demo mode.
-- Use `?live=1` to force the live Firestore board locally.
-- Add `?live=1` when you want to test real posts; demo posts never touch Firestore.
 
 ## Using it
 

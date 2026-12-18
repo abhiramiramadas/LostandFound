@@ -81,7 +81,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   submitButton.disabled = true;
-  submitButton.textContent = demo ? "Posting demo…" : "Uploading…";
+  submitButton.textContent = "Uploading…";
 
   try {
     const type = form.querySelector('input[name="type"]:checked').value;
@@ -110,7 +110,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Unable to post item:", error);
     submitButton.disabled = false;
-    submitButton.textContent = demo ? "Post demo item" : "Post item";
+    submitButton.textContent = "Post item";
     showStatus("Something went wrong while posting. Please try again.", "error");
   }
 });
