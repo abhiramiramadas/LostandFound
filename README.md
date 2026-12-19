@@ -120,3 +120,9 @@ Firebase and Cloudinary are loaded from their CDNs, so you need an internet conn
 ## Contributing
 
 CSS fixes, UI ideas, and snacks are welcome. Open an issue or a pull request. Just don't break the board. Or do. Who am I to stop you.
+
+## What I learned
+
+**You can let people edit their own post without accounts.** Without sign-up, how do you stop strangers marking someone else's item as returned? When you post, the app saves a random secret owner token in your browser and in a private place in the database (`items/{id}/private/owner`). The security rules only allow "mark returned" from someone holding the matching token. I also learned to review a contributor's pull request properly: it had a small bug (an undefined variable) I fixed before merging.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/lostandfound.html), where I explain the tech behind my projects in plain words.
